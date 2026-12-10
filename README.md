@@ -66,11 +66,11 @@ Autre possibilité, ponctuelle : lancer le widget avec `sudo moniteurpc` (décon
 1. Téléchargez `moniteurpc_x.y.z_amd64.deb` dans la page **Releases** du dépôt.
 2. Vérifiez si vous le souhaitez son empreinte SHA-256, indiquée dans la release :
    ```bash
-   sha256sum moniteurpc_1.0.0_amd64.deb
+   sha256sum moniteurpc_1.0.1_amd64.deb
    ```
 3. Installez-le :
    ```bash
-   sudo apt install ./moniteurpc_1.0.0_amd64.deb
+   sudo apt install ./moniteurpc_1.0.1_amd64.deb
    ```
 
 « Moniteur PC » apparaît dans le menu des applications. Pour le désinstaller : `sudo apt remove moniteurpc`.
@@ -78,9 +78,9 @@ Autre possibilité, ponctuelle : lancer le widget avec `sudo moniteurpc` (décon
 ### Archive .tar.gz (toutes distributions)
 
 ```bash
-sha256sum moniteurpc-1.0.0-linux-x64.tar.gz      # à comparer avec la release
-tar xzf moniteurpc-1.0.0-linux-x64.tar.gz
-cd moniteurpc-1.0.0-linux-x64
+sha256sum moniteurpc-1.0.1-linux-x64.tar.gz      # à comparer avec la release
+tar xzf moniteurpc-1.0.1-linux-x64.tar.gz
+cd moniteurpc-1.0.1-linux-x64
 ./install.sh            # pour vous seul, sans mot de passe
 # ou : sudo ./install.sh  pour tous les utilisateurs
 ```
@@ -109,7 +109,7 @@ Prérequis : le [SDK .NET 10](https://dotnet.microsoft.com/download) (sous Linux
 
 ```bash
 dotnet publish MoniteurPC.csproj -c Release -r linux-x64 --self-contained -o publish/linux-x64 -p:DebugType=none -p:DebugSymbols=false
-python3 packaging/build_packages.py publish/linux-x64 1.0.0 dist
+python3 packaging/build_packages.py publish/linux-x64 1.0.1 dist
 ```
 
 Le script `packaging/build_packages.py` produit dans `dist/` le paquet `.deb`, l'archive `.tar.gz` et leurs empreintes SHA-256. Il n'a pas besoin de `dpkg-deb` : il fonctionne aussi sous Windows.
