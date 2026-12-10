@@ -52,7 +52,8 @@ public sealed class SensorReader
                           $"utilisation {Fmt(s.GpuLoad, "%")}, fréquence {Fmt(s.GpuClockMHz, "MHz")}, " +
                           $"mémoire {Fmt(s.VramUsedMB, "Mo")} / {Fmt(s.VramTotalMB, "Mo")}, ventilateur {Fmt(s.GpuFanRpm, "tr/min")} {Fmt(s.GpuFanPct, "%")}");
         sb.AppendLine();
-        sb.AppendLine($"[Mémoire] {s.RamUsedGB:0.0} / {s.RamTotalGB:0.0} Go, échange {s.SwapUsedGB:0.0} / {s.SwapTotalGB:0.0} Go");
+        sb.AppendLine($"[Mémoire] {s.RamUsedGB:0.0} / {s.RamTotalGB:0.0} Go, échange " +
+                      (s.SwapTotalGB is double st ? $"{s.SwapUsedGB:0.0} / {st:0.0} Go" : "aucune"));
         foreach (var d in s.Disks) sb.AppendLine($"[Disque] {d.Name} : {d.UsedGB:0.0} / {d.TotalGB:0.0} Go");
         sb.AppendLine($"[Disques] lecture {s.DiskReadMBs:0.00} Mo/s, écriture {s.DiskWriteMBs:0.00} Mo/s");
         sb.AppendLine($"[Réseau] réception {s.NetDownMBs:0.000} Mo/s, envoi {s.NetUpMBs:0.000} Mo/s");

@@ -82,7 +82,7 @@
     </Window.Styles>
 
     <LayoutTransformControl x:Name="Zoom">
-    <Border x:Name="Root" CornerRadius="6" Background="#B80C0A0B" BorderBrush="#99E3242B"
+    <Border x:Name="Root" CornerRadius="6" Background="#F00C0A0B" BorderBrush="#99E3242B"
             BorderThickness="1" Padding="16,12,16,14" Margin="8"
             BoxShadow="0 0 18 0 #8CE3242B">
         <Border.ContextMenu>

@@ -6,6 +6,8 @@ Testé sur **Debian 13** (GNOME). Il devrait fonctionner sur les autres distribu
 
 ![Moniteur PC pour Linux](docs/screenshots/moniteurpc-linux.png)
 
+*Capture prise dans une machine virtuelle Debian 13 : une machine virtuelle n'a ni capteur de température, ni compteur RAPL, ni vraie carte graphique, d'où les tirets. Sur un vrai PC, ces valeurs s'affichent.*
+
 ## Fonctions
 
 - **Processeur** : température, puissance (W), utilisation totale et de chaque cœur, fréquence maximale.
@@ -77,7 +79,7 @@ cd moniteurpc-1.0.0-linux-x64
 # ou : sudo ./install.sh  pour tous les utilisateurs
 ```
 
-Le script copie le programme, ajoute l'entrée « Moniteur PC » au menu des applications et la commande `moniteurpc`. Pour le désinstaller : `./uninstall.sh` (ou `sudo ./uninstall.sh`).
+Le script copie le programme, ajoute l'entrée « Moniteur PC » au menu des applications et la commande `moniteurpc` (dans `~/.local/bin` : si ce dossier n'existait pas encore, la commande n'est reconnue qu'après la prochaine ouverture de session ; le menu des applications fonctionne tout de suite). Pour le désinstaller : `./uninstall.sh` (ou `sudo ./uninstall.sh`).
 
 ## Utilisation
 

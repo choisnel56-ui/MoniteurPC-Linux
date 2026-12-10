@@ -285,10 +285,15 @@ public partial class MainWindow : Window
         var oldBg = Root.Background;
         Root.Background = new ImmutableSolidColorBrush(Color.FromRgb(0x0C, 0x0A, 0x0B));
         await Task.Delay(100);
+        // Mesure à pleine hauteur, même si l'écran est plus petit que le widget agrandi.
+        var width = Zoom.Bounds.Width;
+        Zoom.Measure(new Size(width, double.PositiveInfinity));
+        var full = Zoom.DesiredSize;
+        Zoom.Arrange(new Rect(0, 0, width, full.Height));
         {
-            var size = new PixelSize((int)Math.Ceiling(ClientSize.Width), (int)Math.Ceiling(ClientSize.Height));
+            var size = new PixelSize((int)Math.Ceiling(width), (int)Math.Ceiling(full.Height));
             using var bmp = new RenderTargetBitmap(size, new Vector(96, 96));
-            bmp.Render(this);
+            bmp.Render(Zoom);
 #pragma warning disable CS0618 // format PNG par défaut, ce qui convient ici
             bmp.Save(path);
 #pragma warning restore CS0618

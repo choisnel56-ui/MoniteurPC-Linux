@@ -34,4 +34,8 @@ sed "s|^Exec=.*|Exec=$dest/moniteurpc|" "$here/moniteurpc.desktop" > "$apps/moni
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q "$apps" || true
 command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t "$icons" || true
 
-echo "Terminé. « Moniteur PC » est dans le menu des applications (commande : moniteurpc)."
+echo "Terminé. « Moniteur PC » est dans le menu des applications."
+case ":$PATH:" in
+    *":$bin:"*) echo "Commande : moniteurpc" ;;
+    *) echo "Commande : $bin/moniteurpc (ou simplement « moniteurpc » après la prochaine ouverture de session)" ;;
+esac
