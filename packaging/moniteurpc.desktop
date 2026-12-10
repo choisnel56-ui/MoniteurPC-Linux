@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Moniteur PC
+GenericName=Surveillance du matériel
+Comment=Températures, puissance et utilisation du processeur, de la carte graphique, de la mémoire, des disques et du réseau
+Exec=moniteurpc
+Icon=moniteurpc
+Terminal=false
+Categories=System;Monitor;
+Keywords=température;processeur;carte graphique;mémoire;cpu;gpu;monitor;
+StartupWMClass=moniteurpc
