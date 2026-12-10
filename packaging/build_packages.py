@@ -113,6 +113,7 @@ def build_deb(publish, version, out):
     add("usr/share/icons/hicolor/256x256/apps/moniteurpc.png", read(os.path.join(ROOT, "Assets", "moniteurpc.png")))
     add("usr/share/icons/hicolor/scalable/apps/moniteurpc.svg", read(os.path.join(ROOT, "Assets", "moniteurpc.svg")))
     add("usr/share/moniteurpc/60-moniteurpc-rapl.rules", read(os.path.join(HERE, "60-moniteurpc-rapl.rules")))
+    add("usr/share/moniteurpc/autoriser-rapl.sh", read(os.path.join(HERE, "autoriser-rapl.sh")), 0o755)
     copyright_text = (
         b"Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n"
         b"Upstream-Name: MoniteurPC-Linux\nSource: https://github.com/choisnel56-ui/MoniteurPC-Linux\n\n"
@@ -158,6 +159,7 @@ def build_targz(publish, version, out):
     t.file(f"{top}/uninstall.sh", read(os.path.join(HERE, "uninstall.sh")), 0o755)
     t.file(f"{top}/moniteurpc.desktop", read(os.path.join(HERE, "moniteurpc.desktop")))
     t.file(f"{top}/60-moniteurpc-rapl.rules", read(os.path.join(HERE, "60-moniteurpc-rapl.rules")))
+    t.file(f"{top}/autoriser-rapl.sh", read(os.path.join(HERE, "autoriser-rapl.sh")), 0o755)
     t.file(f"{top}/moniteurpc.png", read(os.path.join(ROOT, "Assets", "moniteurpc.png")))
     t.file(f"{top}/moniteurpc.svg", read(os.path.join(ROOT, "Assets", "moniteurpc.svg")))
     for doc in ("README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"):

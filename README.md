@@ -41,15 +41,21 @@ Certaines fonctions n'existent pas sous Linux, ou s'y font autrement :
 
 La puissance du processeur vient du compteur d'énergie **RAPL** du noyau (`/sys/class/powercap/intel-rapl:0/energy_uj`, aussi utilisé pour les processeurs AMD récents). Depuis 2020, la plupart des distributions réservent sa lecture à l'administrateur, pour se protéger d'une attaque par canal auxiliaire (« Platypus »). Le widget affiche alors « accès refusé » et un message d'explication.
 
-Pour l'autoriser (c'est à vous de juger : sur un PC personnel, le risque est faible), installez la règle fournie, puis rechargez :
+Pour l'autoriser **pour votre compte seulement**, lancez le script fourni. Une fenêtre demande votre mot de passe :
 
 ```bash
-sudo cp /usr/share/moniteurpc/60-moniteurpc-rapl.rules /etc/udev/rules.d/
-sudo udevadm control --reload
-sudo udevadm trigger --action=add --subsystem-match=powercap
+pkexec /usr/share/moniteurpc/autoriser-rapl.sh
 ```
 
-Avec l'archive `.tar.gz`, le fichier `60-moniteurpc-rapl.rules` se trouve à la racine de l'archive. Pour revenir en arrière : supprimez `/etc/udev/rules.d/60-moniteurpc-rapl.rules` et redémarrez.
+Le script crée un groupe `moniteurpc`, y ajoute votre compte, puis installe une règle qui réserve la lecture du compteur à ce groupe. Les autres comptes de l'ordinateur restent bloqués, ce qui garde la protection contre « Platypus » vis-à-vis d'eux. Fermez ensuite votre session puis rouvrez-la pour que l'autorisation s'applique.
+
+Avec l'archive `.tar.gz`, le script se trouve à la racine de l'archive : `sudo ./autoriser-rapl.sh`.
+
+Pour revenir en arrière, sans redémarrer :
+
+```bash
+pkexec /usr/share/moniteurpc/autoriser-rapl.sh --retirer
+```
 
 Autre possibilité, ponctuelle : lancer le widget avec `sudo moniteurpc` (déconseillé pour un usage quotidien).
 

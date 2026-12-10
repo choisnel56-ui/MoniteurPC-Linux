@@ -159,7 +159,7 @@ public partial class MainWindow : Window
         var msgs = new List<string>();
         if (s.CpuPowerDenied && s.CpuPower is null)
             msgs.Add("Puissance du processeur : le système réserve sa lecture (RAPL) à l'administrateur. " +
-                     "Le README explique comment l'autoriser.");
+                     "Pour l'autoriser pour votre compte seulement : pkexec /usr/share/moniteurpc/autoriser-rapl.sh");
         if (s.CpuTemp is null)
             msgs.Add("Température du processeur introuvable (aucun capteur k10temp ou coretemp : normal dans une machine virtuelle).");
         if (msgs.Count > 0) ShowStatus(string.Join("\n", msgs));

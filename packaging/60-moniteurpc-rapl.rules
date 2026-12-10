@@ -1,12 +1,12 @@
-# Moniteur PC : autorise tous les utilisateurs à lire le compteur d'énergie du processeur (RAPL).
+# Moniteur PC : autorise les membres du groupe « moniteurpc » à lire le compteur d'énergie
+# du processeur (RAPL), et eux seuls.
 #
 # Depuis 2020, le noyau réserve ce compteur à l'administrateur (root), car une lecture très rapide
-# pourrait servir à une attaque par canal auxiliaire (« Platypus »). Sur un PC personnel, le risque
-# est faible, mais c'est à vous de décider. Pour l'activer :
+# pourrait servir à une attaque par canal auxiliaire (« Platypus »). Cette règle ne l'ouvre qu'aux
+# comptes que vous choisissez, pas à tous les utilisateurs de l'ordinateur.
 #
-#   sudo cp 60-moniteurpc-rapl.rules /etc/udev/rules.d/
-#   sudo udevadm control --reload
-#   sudo udevadm trigger --action=add --subsystem-match=powercap
-#
-# Pour revenir en arrière : supprimer le fichier, puis redémarrer.
-ACTION=="add", SUBSYSTEM=="powercap", KERNEL=="intel-rapl:*", RUN+="/bin/chmod a+r /sys%p/energy_uj"
+# Le plus simple : lancer le script fourni, qui crée le groupe, vous y ajoute et installe la règle :
+#   pkexec /usr/share/moniteurpc/autoriser-rapl.sh            (paquet .deb)
+#   sudo ./autoriser-rapl.sh                                   (archive .tar.gz)
+# Pour revenir en arrière : le même script avec --retirer.
+ACTION=="add", SUBSYSTEM=="powercap", KERNEL=="intel-rapl:*", RUN+="/bin/chgrp moniteurpc /sys%p/energy_uj", RUN+="/bin/chmod 0440 /sys%p/energy_uj"
