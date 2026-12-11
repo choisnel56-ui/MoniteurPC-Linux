@@ -1,5 +1,7 @@
 # Moniteur PC pour Linux
 
+> **Page commune Windows + Linux :** [Moniteur PC](https://github.com/choisnel56-ui/MoniteurPC) présente les deux versions côte à côte, avec leurs liens de téléchargement.
+
 Widget de bureau pour Linux qui affiche en direct l'état du PC : température, puissance et utilisation du processeur (cœur par cœur), carte graphique, mémoire vive, disques et réseau. C'est la version Linux de [Moniteur PC](https://github.com/choisnel56-ui/MoniteurPC) pour Windows, avec le même aspect.
 
 Testé sur **Debian 13** (GNOME). Il devrait fonctionner sur les autres distributions récentes en 64 bits (Ubuntu, Linux Mint, Fedora…).
