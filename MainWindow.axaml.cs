@@ -52,6 +52,8 @@ public partial class MainWindow : Window
         }
 
         Root.PointerPressed += OnDrag;
+        Root.PointerMoved += OnResizeMove;
+        Root.PointerReleased += OnResizeEnd;
         _saveLater.Tick += (_, _) => { _saveLater.Stop(); SaveSettings(); };
         PositionChanged += (_, _) => { _saveLater.Stop(); _saveLater.Start(); };
 
@@ -306,9 +308,49 @@ public partial class MainWindow : Window
 
     private void OnDrag(object? sender, PointerPressedEventArgs e)
     {
-        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && e.Source is not Button)
-            BeginMoveDrag(e);
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || e.Source is Button) return;
+        if (NearRightEdge(e))
+        {
+            _resizing = true;
+            _resizeStartX = e.GetPosition(this).X;
+            _resizeStartW = Width;
+            e.Pointer.Capture(Root);
+            e.Handled = true;
+            return;
+        }
+        BeginMoveDrag(e);
     }
+
+    private const double MinWidgetWidth = 260, MaxWidgetWidth = 480;
+
+    // ---------- Largeur réglable : tirer le bord droit (le texte garde sa taille) ----------
+
+    private const double ResizeEdge = 8;
+    private bool _resizing;
+    private double _resizeStartX, _resizeStartW;
+    private static readonly Cursor ResizeCursor = new(StandardCursorType.SizeWestEast);
+
+    private bool NearRightEdge(PointerEventArgs e) => e.GetPosition(Root).X >= Root.Bounds.Width - ResizeEdge;
+
+    private void OnResizeMove(object? sender, PointerEventArgs e)
+    {
+        if (_resizing)
+        {
+            Width = Math.Clamp(_resizeStartW + e.GetPosition(this).X - _resizeStartX, MinWidgetWidth, MaxWidgetWidth);
+            return;
+        }
+        Root.Cursor = NearRightEdge(e) ? ResizeCursor : null;
+    }
+
+    private void OnResizeEnd(object? sender, PointerReleasedEventArgs e)
+    {
+        if (!_resizing) return;
+        _resizing = false;
+        e.Pointer.Capture(null);
+        _settings.Width = Math.Round(Width);
+        SaveSettings();
+    }
+
 
     private void OnToggleTopmost(object? sender, RoutedEventArgs e)
     {
@@ -375,6 +417,7 @@ public partial class MainWindow : Window
         public int? Top { get; set; }
         public bool Topmost { get; set; } = true;
         public double Opacity { get; set; } = 1.0;
+        public double? Width { get; set; }
     }
 
     private void LoadSettings()
@@ -388,6 +431,7 @@ public partial class MainWindow : Window
 
         Topmost = _settings.Topmost;
         Opacity = Math.Clamp(_settings.Opacity, 0.3, 1.0);
+        if (_settings.Width is double w && w >= MinWidgetWidth && w <= MaxWidgetWidth) Width = w;
         ApplyTopmostVisual();
         MenuStartup.IsChecked = File.Exists(AutostartPath);
 
